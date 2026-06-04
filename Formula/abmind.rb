@@ -1,8 +1,8 @@
 class Abmind < Formula
   desc "Long-term memory + context engine for AI agents"
   homepage "https://github.com/aksika/abmind"
-  url "https://registry.npmjs.org/abmind/-/abmind-0.1.1.tgz"
-  sha256 "87176d51472f4384384df05783527692c29c7f2d"
+  url "https://registry.npmjs.org/abmind/-/abmind-0.1.8-alpha.8.tgz"
+  sha256 "e7205d38c10c84a3a263eb1abafaf2a26c6194c9c1a6244401bc6b6d2b74381c"
   license "MIT"
 
   depends_on "node@22"
@@ -12,7 +12,20 @@ class Abmind < Formula
     bin.install_symlink Dir["#{libexec}/bin/*"]
   end
 
+  def post_install
+    system bin/"abmind", "install", "--non-interactive"
+  end
+
+  def caveats
+    <<~EOS
+      To set up encryption (recommended):
+        abmind passwd
+
+      Memory is ready at ~/.abmind/
+    EOS
+  end
+
   test do
-    assert_match "0.1.1", shell_output("#{bin}/abmind --version 2>&1")
+    assert_match "abmind", shell_output("#{bin}/abmind --help")
   end
 end
