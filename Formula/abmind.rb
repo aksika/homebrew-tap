@@ -3,7 +3,7 @@ class Abmind < Formula
   homepage "https://github.com/aksika/abmind"
   url "https://registry.npmjs.org/abmind/-/abmind-0.1.8-alpha.8.tgz"
   sha256 "e7205d38c10c84a3a263eb1abafaf2a26c6194c9c1a6244401bc6b6d2b74381c"
-  license "MIT"
+  license "Apache-2.0"
 
   depends_on "node@22"
 
