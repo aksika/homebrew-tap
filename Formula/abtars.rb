@@ -1,11 +1,11 @@
 class Abtars < Formula
   desc "AI bridge — connect LLMs to Telegram, Discord, and more"
   homepage "https://github.com/aksika/abtars"
-  url "https://registry.npmjs.org/abtars/-/abtars-0.2.1-alpha.8.tgz"
-  sha256 "8d808e13a6b7061aece90a614e00ff44a715cdaa9aa6884ec881a16e478e92b5"
+  url "https://registry.npmjs.org/abtars/-/abtars-0.4.2.tgz"
+  sha256 "15160e4ef90e54e53eeb1c6c4cc76b8b03073adf16408e0fdfa831d078516b79"
   license "Apache-2.0"
 
-  depends_on "node@22"
+  depends_on "node"
 
   def install
     system "npm", "install", *std_npm_args
